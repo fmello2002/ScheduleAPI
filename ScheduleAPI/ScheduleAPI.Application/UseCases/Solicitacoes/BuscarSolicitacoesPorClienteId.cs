@@ -5,7 +5,7 @@ namespace ScheduleAPI.Application.UseCases.Solicitacoes
 {
     public class BuscarSolicitacoesPorClienteId(ISolicitacaoRepository repository)
     {
-        public async Task<IEnumerable<SolicitacaoOutPut>> ExecutarAsync(Guid clienteId)
+        public async Task<IEnumerable<SolicitacaoOutPut>> ExecuteAsync(Guid clienteId)
         {
             var solicitacoes = await repository.BuscarSolicitacoesPorClienteId(clienteId);
 

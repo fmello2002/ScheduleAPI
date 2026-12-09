@@ -38,7 +38,7 @@ namespace ScheduleAPI.Domain.Entities
                 throw new DomainException("Apenas solicitações pendentes podem ser aprovadas.");
 
             Status = StatusSolicitacao.Aprovada;
-            Horario.StatusHorario = StatusHorario.Indisponivel;
+            Horario.Reservar();
             return new Agendamento(HorarioId, Observacao, ClienteId);
         }
     }

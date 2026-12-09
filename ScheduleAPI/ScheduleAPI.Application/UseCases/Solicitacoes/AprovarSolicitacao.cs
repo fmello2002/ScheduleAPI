@@ -12,6 +12,7 @@ namespace ScheduleAPI.Application.UseCases.Solicitacoes
 
             var agendamento = solicitacao.Aprovar();
 
+            await solicitacaoRepository.AtualizarSolicitacao(solicitacao);
             await agendamentoRepository.NovoAgendamento(agendamento);
         }
     }

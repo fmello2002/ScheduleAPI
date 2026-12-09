@@ -7,7 +7,7 @@ namespace ScheduleAPI.Application.UseCases.Solicitacoes
 {
     public class NovaSolicitacao(ISolicitacaoRepository repository)
     {
-        public async Task ExecutarAsync(NovaSolicitacaoInput input)
+        public async Task ExecuteAsync(NovaSolicitacaoInput input)
         {
             var solicitacaoExistente = await repository.BuscarPorHorarioId(input.HorarioId);
 

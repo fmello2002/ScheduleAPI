@@ -7,6 +7,12 @@ namespace ScheduleAPI.Infrastructure.Persistence.Repositories
 {
     public class SolicitacaoRepository(ScheduleDbContext dbContext) : ISolicitacaoRepository
     {
+        public async Task AtualizarSolicitacao(Solicitacao solicitacao)
+        {
+            dbContext.Solicitacoes.Update(solicitacao);
+            await dbContext.SaveChangesAsync();
+        }
+
         public async Task<Solicitacao?> BuscarPorHorarioId(Guid id)
         {
             return await dbContext.Solicitacoes

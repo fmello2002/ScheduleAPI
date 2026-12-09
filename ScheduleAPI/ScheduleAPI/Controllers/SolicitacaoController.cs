@@ -15,7 +15,7 @@ namespace ScheduleAPI.Controllers
         [HttpPost]
         public async Task<IActionResult> NovaSolicitacao([FromBody] NovaSolicitacaoInput solicitacao)
         {
-            await novaSolicitacao.ExecutarAsync(solicitacao);
+            await novaSolicitacao.ExecuteAsync(solicitacao);
             return Created();
         }
 
@@ -29,21 +29,21 @@ namespace ScheduleAPI.Controllers
         [HttpGet("Cliente/{id}")]
         public async Task<IActionResult> BuscarSolicitacaoPorClienteId(Guid id)
         {
-            var solicitacao = await buscarSolicitacoesPorClienteId.ExecutarAsync(id);
+            var solicitacao = await buscarSolicitacoesPorClienteId.ExecuteAsync(id);
             return Ok(solicitacao);
         }
 
         [HttpGet("Dia/{dia}")]
         public async Task<IActionResult> BuscarSolicitacaoPorDia(DateOnly dia)
         {
-            var solicitacao = await buscarSolicitacoesPorDia.ExecutarAsync(dia);
+            var solicitacao = await buscarSolicitacoesPorDia.ExecuteAsync(dia);
             return Ok(solicitacao);
         }
 
         [HttpGet("Pendentes")]
         public async Task<IActionResult> BuscarSolicitacoesPendentes()
         {
-            var solicitacoes = await buscarSolicitacoesPendentes.ExecutarAsync();
+            var solicitacoes = await buscarSolicitacoesPendentes.ExecuteAsync();
             return Ok(solicitacoes);
         }
     }

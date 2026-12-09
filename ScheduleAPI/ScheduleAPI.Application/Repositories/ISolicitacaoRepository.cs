@@ -15,5 +15,7 @@ namespace ScheduleAPI.Application.Repositories
         public Task<IEnumerable<Solicitacao>> BuscarSolicitacoesPendentes();
 
         public Task<IEnumerable<Solicitacao>> BuscarSolicitacoesPorDia(DateOnly dia);
+
+        public Task AtualizarSolicitacao(Solicitacao solicitacao);
     }
 }
