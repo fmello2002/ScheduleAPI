@@ -11,5 +11,7 @@ namespace ScheduleAPI.Application.Repositories
         public Task<Horario?> BuscarHorario(Guid id);
 
         public Task<IEnumerable<Horario>> BuscarHorariosPorDia(DateOnly dia);
+
+        public Task AtualizarHorario(Horario horario);
     }
 }

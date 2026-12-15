@@ -29,5 +29,11 @@ namespace ScheduleAPI.Infrastructure.Persistence.Repositories
             await context.Horarios.AddAsync(horario);
             await context.SaveChangesAsync();
         }
+
+        public async Task AtualizarHorario(Horario horario)
+        {
+            context.Horarios.Update(horario);
+            await context.SaveChangesAsync();
+        }
     }
 }

@@ -5,6 +5,7 @@ using ScheduleAPI.Application.UseCases.Agendamentos;
 using ScheduleAPI.Application.UseCases.Clientes;
 using ScheduleAPI.Application.UseCases.Horarios;
 using ScheduleAPI.Application.UseCases.Solicitacoes;
+using ScheduleAPI.Domain.Services;
 using ScheduleAPI.Handlers;
 using ScheduleAPI.Infrastructure.Persistence;
 using ScheduleAPI.Infrastructure.Persistence.Repositories;
@@ -40,6 +41,8 @@ builder.Services.AddScoped<BuscarSolicitacoesPorClienteId>();
 builder.Services.AddScoped<BuscarSolicitacoesPorDia>();
 builder.Services.AddScoped<BuscarSolicitacoesPendentes>();
 builder.Services.AddScoped<AprovarSolicitacao>();
+// AprovacaoSolicitacaoService
+builder.Services.AddScoped<AprovacaoSolicitacaoService>();
 
 // Add services to the container.
 
